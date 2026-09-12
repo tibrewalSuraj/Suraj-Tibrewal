@@ -81,6 +81,23 @@
   hyphens: auto;
 }
 
+.pf-skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--pf-blue);
+  color: var(--pf-white);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pf-skip:focus {
+  top: 1rem;
+}
+
 /* ——— Nav ——— */
 .pf-nav {
   position: sticky;
@@ -95,22 +112,12 @@
 .pf-nav-inner {
   display: flex;
   flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  width: min(1120px, 100% - 2.5rem);
-  margin-inline: auto;
-}
-
-.pf-nav-right {
-  display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.35rem 1rem;
-  flex: 1;
-  min-width: 0;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
 }
 
 .pf-logo {
@@ -179,6 +186,50 @@
   box-shadow: 0 6px 20px rgba(29, 78, 216, 0.35);
 }
 
+.pf-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 10px;
+  background: var(--pf-white);
+  color: var(--pf-navy);
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .pf-nav-toggle {
+    display: inline-flex;
+  }
+
+  .pf-nav-links {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .pf-nav-open .pf-nav-links {
+    display: flex;
+  }
+
+  .pf-nav-link {
+    width: 100%;
+    text-align: left;
+    padding: 0.7rem 0.75rem;
+  }
+
+  :host ::ng-deep .pf-nav-cta.p-button {
+    margin: 0.5rem 0 0.15rem;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* ——— Hero ——— */
 .pf-hero {
   padding-top: clamp(2rem, 5vw, 3.5rem);
@@ -236,6 +287,7 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
+  object-position: 50% 12%;
 }
 
 .pf-hero-accent {

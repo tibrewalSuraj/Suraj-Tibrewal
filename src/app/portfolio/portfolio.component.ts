@@ -26,7 +26,7 @@ export interface ProjectItem {
   description: string;
   image: string;
   tags: string[];
-  link: string;
+  link?: string;
 }
 
 export interface EducationItem {
@@ -55,12 +55,13 @@ export interface EducationItem {
 })
 export class PortfolioComponent {
   readonly year = new Date().getFullYear();
+  readonly experienceYears = this.computeExperienceYears(new Date(2022, 2, 1));
 
   readonly developerName = 'Suraj Tibrewal';
-  readonly heroTagline = 'Angular Developer | PrimeNG | RxJS | Performance Optimization';
-  readonly heroLocationLine = 'Delhi, India';
-  readonly heroPhoto =
-    'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=720&q=80';
+  readonly heroTagline = 'Frontend Developer (Angular) | PrimeNG | RxJS | Performance';
+  readonly heroLocationLine = 'Delhi NCR, India';
+  readonly heroPhoto = '/surajPic.png';
+  readonly logoSrc = '/st-logo.png';
   readonly cvHref = '/cv.pdf';
 
   readonly contactEmail = 'suraj.tibrewal6@gmail.com';
@@ -68,33 +69,51 @@ export class PortfolioComponent {
   readonly contactPhoneDisplay = '+91 81028 80733';
 
   readonly professionalSummary =
-    'Angular Developer with 4+ years of experience in building scalable, high-performance web applications using Angular 14–17, TypeScript, PrimeNG, and RxJS. Proven ability to create reusable components, integrate REST APIs, optimize UI performance, and deliver enterprise-level dashboards in Agile environments.';
+    'Frontend Developer (Angular) with 4.5+ years of experience building scalable, UI-focused web applications using Angular 14–21, TypeScript, PrimeNG, and RxJS. I design reusable components, integrate REST APIs, optimize rendering for large datasets, and ship enterprise dashboards in Agile teams.';
 
   readonly heroLead =
-    'I build enterprise Angular applications with reusable components, REST/RxJS integration, and performance-tuned dashboards—shipping quality UI in Agile teams.';
+    'I build enterprise Angular applications with reusable components, REST/RxJS integration, and performance-tuned dashboards — shipping quality UI with cross-functional teams.';
 
   readonly socials = [
     { icon: 'pi pi-github', label: 'GitHub', href: 'https://github.com/tibrewalSuraj' },
-    { icon: 'pi pi-linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/suraj-tibrewal/' },
-    { icon: 'pi pi-twitter', label: 'Twitter', href: 'https://x.com/TibrewalSuraj' },
+    {
+      icon: 'pi pi-linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/suraj-tibrewal/',
+    },
+    { icon: 'pi pi-twitter', label: 'X (Twitter)', href: 'https://x.com/TibrewalSuraj' },
   ] as const;
 
-  readonly aboutStats = [
-    { label: 'Experience', value: '4+', detail: 'Years with Angular & enterprise UIs' },
-    { label: 'Current role', value: 'Angular', detail: 'DataGardener · Tecdune Services LLP' },
-    { label: 'Location', value: 'Delhi', detail: 'India · Remote-friendly' },
-  ] as const;
+  readonly aboutStats = computed(() => [
+    {
+      label: 'Experience',
+      value: `${this.experienceYears}+`,
+      detail: 'Years with Angular and enterprise UIs',
+    },
+    {
+      label: 'Current role',
+      value: 'Angular',
+      detail: 'Tecdune Services LLP · DataGardener',
+    },
+    {
+      label: 'Location',
+      value: 'NCR',
+      detail: 'Delhi NCR, India · Remote-friendly',
+    },
+  ]);
 
   readonly skills: SkillItem[] = [
-    { name: 'Angular (14–17)', icon: 'pi pi-bolt' },
+    { name: 'Angular (14–21)', icon: 'pi pi-bolt' },
     { name: 'TypeScript', icon: 'pi pi-code' },
     { name: 'JavaScript (ES6+)', icon: 'pi pi-code' },
     { name: 'PrimeNG', icon: 'pi pi-th-large' },
     { name: 'Angular Material', icon: 'pi pi-table' },
+    { name: 'RxJS', icon: 'pi pi-sync' },
     { name: 'HTML5', icon: 'pi pi-code' },
     { name: 'CSS3 / SCSS', icon: 'pi pi-palette' },
-    { name: 'RxJS', icon: 'pi pi-sync' },
     { name: 'REST APIs', icon: 'pi pi-server' },
+    { name: 'Lazy loading', icon: 'pi pi-box' },
+    { name: 'UI performance', icon: 'pi pi-chart-line' },
     { name: 'Git', icon: 'pi pi-github' },
     { name: 'Jira', icon: 'pi pi-list' },
     { name: 'Responsive design', icon: 'pi pi-mobile' },
@@ -102,14 +121,15 @@ export class PortfolioComponent {
   ];
 
   readonly skillsSummaryShort =
-    'Angular (14–17), TypeScript, JavaScript (ES6+), PrimeNG, Angular Material, HTML5…';
+    'Angular (14–21), TypeScript, JavaScript (ES6+), PrimeNG, Angular Material, RxJS…';
 
   readonly skillsSummaryFull =
-    'Angular (14–17), TypeScript, JavaScript (ES6+), PrimeNG, Angular Material, HTML5, CSS3, SCSS, RxJS, REST APIs, Git, Jira, responsive design, and Agile/Scrum.';
+    'Angular (14–21), TypeScript, JavaScript (ES6+), PrimeNG, Angular Material, HTML5, CSS3, SCSS, RxJS, REST APIs, lazy loading, UI performance, Git, Jira, responsive design, and Agile/Scrum.';
 
   private readonly skillsPreviewLimit = 6;
 
   readonly skillsSectionExpanded = signal(false);
+  readonly navOpen = signal(false);
 
   readonly visibleSkills = computed(() => {
     if (this.skillsSectionExpanded() || this.skills.length <= this.skillsPreviewLimit) {
@@ -128,52 +148,25 @@ export class PortfolioComponent {
     this.skillsSectionExpanded.update((v) => !v);
   }
 
+  toggleNav(): void {
+    this.navOpen.update((v) => !v);
+  }
+
+  closeNav(): void {
+    this.navOpen.set(false);
+  }
+
   readonly experience: ExperienceItem[] = [
     {
-      company: 'Tecdune Services LLP · DataGardener Solutions Ltd',
+      company: 'Tecdune Services LLP',
       range: 'March 2022 – Present',
-      role: 'Angular Frontend Developer',
+      role: 'Frontend Developer (Angular)',
       points: [
-        'Built enterprise analytics dashboards for large-scale datasets on https://app.datagardener.com/.',
-        'Delivered features used by 85+ paid users with a strong focus on performance and reliability.',
-        'Implemented dynamic tables with filtering, sorting, pagination, and lazy loading.',
-        'Optimized UI rendering for faster performance and a better user experience.',
-        'Ensured responsive design and cross-browser compatibility.',
-      ],
-    },
-    // {
-    //   company: 'DataGardener Web Application · DataGardener Solutions Ltd',
-    //   // range: 'March 2022 – Present',
-    //   role: 'Angular Frontend Development',
-    //   points: [
-    //     'Built enterprise analytics dashboards for large-scale datasets on https://app.datagardener.com/.',
-    //     'Delivered features used by 85+ paid users with a strong focus on performance and reliability.',
-    //     'Implemented dynamic tables with filtering, sorting, pagination, and lazy loading.',
-    //     'Optimized UI rendering for faster performance and a better user experience.',
-    //     'Ensured responsive design and cross-browser compatibility.',
-    //   ],
-    // },
-    {
-      company: 'UM Admin Panel · DataGardener Solutions Ltd',
-      // range: 'March 2022 – Present',
-      // role: 'Angular Frontend Development',
-      points: [
-        'Built a secure admin panel for internal system management and configuration.',
-        'Implemented role-based access and admin-specific functionalities.',
-        'Developed scalable and maintainable Angular architecture.',
-        'Integrated REST APIs for managing users, permissions, and system data.',
-      ],
-    },
-    {
-      company: 'Connect Plus Application',
-      // range: 'March 2022 – Present',
-      // role: 'Frontend Developer Contribution',
-      points: [
-        'Contributed to the development of a web-based application using Angular and TypeScript.',
-        'Developed and enhanced UI components for improved user experience.',
-        'Integrated REST APIs and handled asynchronous operations using RxJS.',
-        'Fixed UI bugs and improved application stability.',
-        'Worked collaboratively in an Agile development environment.',
+        'Building scalable, responsive Angular applications for DataGardener Solutions (UK), including the production platform at app.datagardener.com.',
+        'Shipped features used by 85+ paid users, with a strong focus on performance, reliability, and maintainable architecture.',
+        'Implemented reusable components and dynamic tables with filtering, sorting, pagination, and lazy loading.',
+        'Integrated REST APIs and handled asynchronous UI flows with RxJS and TypeScript.',
+        'Collaborated with backend, QA, and product teams in Agile sprints to deliver production-ready UI.',
       ],
     },
   ];
@@ -182,11 +175,27 @@ export class PortfolioComponent {
     {
       title: 'DataGardener Web Application',
       description:
-        'Enterprise web app with responsive dashboards and analytics UI. Handled large datasets with optimized rendering, search, filters, and lazy-loaded modules.',
+        'Enterprise analytics product for UK company intelligence. Built responsive dashboards and data-heavy UI with search, filters, optimized rendering, and lazy-loaded modules.',
       image:
         'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
       tags: ['Angular', 'TypeScript', 'PrimeNG', 'RxJS', 'REST APIs'],
       link: 'https://datagardener.com',
+    },
+    {
+      title: 'UM Admin Panel',
+      description:
+        'Internal admin panel for system management and configuration. Delivered role-based access, admin workflows, and REST-backed screens for users, permissions, and system data.',
+      image:
+        'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+      tags: ['Angular', 'TypeScript', 'RBAC', 'REST APIs'],
+    },
+    {
+      title: 'Connect Plus Application',
+      description:
+        'Web application contribution with Angular and TypeScript. Built and refined UI components, wired REST APIs with RxJS, and improved stability through bug fixes in an Agile team.',
+      image:
+        'https://images.unsplash.com/photo-1553877522-43269d4ea809?auto=format&fit=crop&w=800&q=80',
+      tags: ['Angular', 'TypeScript', 'RxJS', 'REST APIs'],
     },
   ];
 
@@ -205,11 +214,13 @@ export class PortfolioComponent {
   readonly formError = signal('');
 
   scrollTo(id: string): void {
+    this.closeNav();
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   }
 
   async submitContact(): Promise<void> {
     if (!this.contactName.trim() || !this.contactEmailForm.trim() || !this.contactMessage.trim()) {
+      this.formError.set('Please fill in your name, email, and message.');
       return;
     }
 
@@ -249,7 +260,15 @@ export class PortfolioComponent {
     }
   }
 
-  openProject(url: string): void {
+  openProject(url?: string): void {
+    if (!url) {
+      return;
+    }
     window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  private computeExperienceYears(start: Date): number {
+    const years = (Date.now() - start.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+    return Math.max(1, Math.round(years * 2) / 2);
   }
 }
