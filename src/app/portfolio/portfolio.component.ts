@@ -60,9 +60,9 @@ export class PortfolioComponent {
   readonly developerName = 'Suraj Tibrewal';
   readonly heroTagline = 'Frontend Developer (Angular) | PrimeNG | RxJS | Performance';
   readonly heroLocationLine = 'Delhi NCR, India';
-  readonly heroPhoto = '/surajPic.png';
-  readonly logoSrc = '/st-logo.png';
-  readonly cvHref = '/cv.pdf';
+  readonly heroPhoto = 'surajPic.jpg';
+  readonly logoSrc = 'st-logo.png';
+  readonly cvHref = 'cv.pdf';
 
   readonly contactEmail = 'suraj.tibrewal6@gmail.com';
   readonly contactPhoneTel = '+918102880733';

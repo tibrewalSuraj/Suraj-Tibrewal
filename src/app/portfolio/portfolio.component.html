@@ -4,7 +4,7 @@
   <header class="pf-nav" [class.pf-nav-open]="navOpen()">
     <div class="pf-nav-inner">
       <a class="pf-logo" href="#" (click)="$event.preventDefault(); scrollTo('hero')" aria-label="ST — Home">
-        <img [src]="logoSrc" alt="ST" width="140" height="48" />
+        <img [src]="logoSrc" alt="ST" width="140" height="48" decoding="async" />
       </a>
       <button
         type="button"
@@ -36,8 +36,10 @@
             <img
               [src]="heroPhoto"
               [alt]="developerName + ' — professional portrait'"
-              width="480"
-              height="480"
+              width="800"
+              height="1200"
+              fetchpriority="high"
+              decoding="async"
             />
           </div>
           <div class="pf-hero-accent" aria-hidden="true"></div>
