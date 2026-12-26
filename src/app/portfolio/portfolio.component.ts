@@ -2,7 +2,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PrimeTemplate } from 'primeng/api';
-import { Button } from 'primeng/button';
 import { Card } from 'primeng/card';
 import { InputText } from 'primeng/inputtext';
 import { Tag } from 'primeng/tag';
@@ -41,7 +40,6 @@ export interface EducationItem {
   imports: [
     CommonModule,
     FormsModule,
-    Button,
     Card,
     Tag,
     Timeline,
@@ -58,7 +56,7 @@ export class PortfolioComponent {
   readonly experienceYears = this.computeExperienceYears(new Date(2022, 2, 1));
 
   readonly developerName = 'Suraj Tibrewal';
-  readonly heroTagline = 'Frontend Developer (Angular) | PrimeNG | RxJS | Performance';
+  readonly heroTagline = 'Angular Frontend Developer in Delhi NCR | PrimeNG | RxJS | Performance';
   readonly heroLocationLine = 'Delhi NCR, India';
   readonly heroPhoto = 'surajPic.jpg';
   readonly logoSrc = 'st-logo.png';
@@ -126,17 +124,10 @@ export class PortfolioComponent {
   readonly skillsSummaryFull =
     'Angular (14–21), TypeScript, JavaScript (ES6+), PrimeNG, Angular Material, HTML5, CSS3, SCSS, RxJS, REST APIs, lazy loading, UI performance, Git, Jira, responsive design, and Agile/Scrum.';
 
-  private readonly skillsPreviewLimit = 6;
+  readonly skillsPreviewLimit = 6;
 
   readonly skillsSectionExpanded = signal(false);
   readonly navOpen = signal(false);
-
-  readonly visibleSkills = computed(() => {
-    if (this.skillsSectionExpanded() || this.skills.length <= this.skillsPreviewLimit) {
-      return this.skills;
-    }
-    return this.skills.slice(0, this.skillsPreviewLimit);
-  });
 
   readonly showSkillsReadMore = computed(
     () =>
@@ -213,11 +204,6 @@ export class PortfolioComponent {
   readonly formSending = signal(false);
   readonly formError = signal('');
 
-  scrollTo(id: string): void {
-    this.closeNav();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  }
-
   async submitContact(): Promise<void> {
     if (!this.contactName.trim() || !this.contactEmailForm.trim() || !this.contactMessage.trim()) {
       this.formError.set('Please fill in your name, email, and message.');
@@ -258,13 +244,6 @@ export class PortfolioComponent {
     } finally {
       this.formSending.set(false);
     }
-  }
-
-  openProject(url?: string): void {
-    if (!url) {
-      return;
-    }
-    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   private computeExperienceYears(start: Date): number {

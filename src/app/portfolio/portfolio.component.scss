@@ -163,6 +163,7 @@
   padding: 0.4rem 0.65rem;
   border-radius: 8px;
   cursor: pointer;
+  text-decoration: none;
   transition:
     color 0.2s,
     background 0.2s;
@@ -173,15 +174,21 @@
   background: var(--pf-blue-mist);
 }
 
-:host ::ng-deep .pf-nav-cta.p-button {
+.pf-nav-cta-link {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(135deg, var(--pf-blue-light), var(--pf-blue));
-  border: none;
+  color: var(--pf-white);
   font-weight: 600;
+  font-size: 0.9rem;
   padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
 }
 
-:host ::ng-deep .pf-nav-cta.p-button:not(:disabled):hover {
+.pf-nav-cta-link:hover {
   filter: brightness(1.05);
   box-shadow: 0 6px 20px rgba(29, 78, 216, 0.35);
 }
@@ -223,10 +230,9 @@
     padding: 0.7rem 0.75rem;
   }
 
-  :host ::ng-deep .pf-nav-cta.p-button {
+  .pf-nav-cta-link {
     margin: 0.5rem 0 0.15rem;
     width: 100%;
-    justify-content: center;
   }
 }
 
@@ -299,6 +305,13 @@
   z-index: -1;
 }
 
+.pf-hero-hello {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--pf-slate);
+}
+
 .pf-hero-title {
   font-family: 'Instrument Serif', Georgia, serif;
   font-size: clamp(2.35rem, 5vw, 3.5rem);
@@ -356,13 +369,14 @@
   box-shadow: 0 10px 28px rgba(29, 78, 216, 0.38);
 }
 
-:host ::ng-deep .pf-btn-outline.p-button.p-button-outlined {
-  border-color: rgba(29, 78, 216, 0.35);
+.pf-btn-outline {
+  border: 1px solid rgba(29, 78, 216, 0.35);
   color: var(--pf-blue);
+  background: transparent;
   font-weight: 600;
 }
 
-:host ::ng-deep .pf-btn-outline.p-button.p-button-outlined:hover {
+.pf-btn-outline:hover {
   background: var(--pf-blue-mist);
   border-color: var(--pf-blue);
 }
@@ -480,6 +494,10 @@
 .pf-skill-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--pf-shadow-hover);
+}
+
+.pf-skill-card-collapsed {
+  display: none;
 }
 
 .pf-skill-icon {
@@ -738,10 +756,17 @@
   font-size: 0.75rem;
 }
 
-:host ::ng-deep .pf-project-btn.p-button.p-button-link {
+.pf-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   color: var(--pf-blue);
   font-weight: 600;
-  padding-left: 0;
+  text-decoration: none;
+}
+
+.pf-project-link:hover {
+  text-decoration: underline;
 }
 
 .pf-projects-more {
@@ -860,12 +885,16 @@
   border: 1px solid var(--pf-border) !important;
 }
 
-:host ::ng-deep .pf-submit.p-button {
+.pf-submit {
   align-self: flex-start;
   margin-top: 0.25rem;
-  background: linear-gradient(135deg, var(--pf-blue-light), var(--pf-blue));
   border: none;
-  font-weight: 600;
+  cursor: pointer;
+}
+
+.pf-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 /* ——— Footer ——— */
@@ -888,4 +917,13 @@
 .pf-footer-note {
   opacity: 0.75;
   font-size: 0.82rem;
+}
+
+.pf-footer-note a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pf-footer-note a:hover {
+  text-decoration: underline;
 }
