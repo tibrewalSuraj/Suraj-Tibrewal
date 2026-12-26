@@ -62,7 +62,7 @@ export class PortfolioComponent {
   readonly heroLocationLine = 'Delhi NCR, India';
   readonly heroPhoto = 'surajPic.jpg';
   readonly logoSrc = 'st-logo.png';
-  readonly cvHref = 'cv.pdf';
+  readonly cvHref = 'Suraj_tibrewal_Resume.pdf';
 
   readonly contactEmail = 'suraj.tibrewal6@gmail.com';
   readonly contactPhoneTel = '+918102880733';
